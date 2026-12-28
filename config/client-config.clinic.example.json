@@ -1,0 +1,14 @@
+{
+  "client_id": "clinic_vertical_example",
+  "business_name": "Centro Médico Ejemplo",
+  "domain": "clinica.ejemplo.com",
+  "active_plugins": [
+    "auth"
+  ],
+  "plugin_config": {
+    "core": {
+      "default_max_capacity": 1,
+      "hours_cancellation_limit": 24
+    }
+  }
+}

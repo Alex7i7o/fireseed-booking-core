@@ -1,0 +1,18 @@
+{
+  "client_id": "studio_demo",
+  "business_name": "FireSeed Demo Studio",
+  "domain": "demo.fireseed.tech",
+  "active_plugins": [
+    "auth",
+    "audit_hooks"
+  ],
+  "plugin_config": {
+    "core": {
+      "default_max_capacity": 5,
+      "hours_cancellation_limit": 25
+    },
+    "audit_hooks": {
+      "retention_days": 90
+    }
+  }
+}
