@@ -1,4 +1,4 @@
-name: CI — Check & Test
+name: CI — Check & Test (PostgreSQL 15)
 
 on:
   push:
@@ -9,6 +9,27 @@ on:
 jobs:
   backend-tests:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15-alpine
+        env:
+          POSTGRES_DB: fireseed_ci
+          POSTGRES_USER: fireseed_user
+          POSTGRES_PASSWORD: fireseed_ci_password
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U fireseed_user -d fireseed_ci"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      DATABASE_URL: postgres://fireseed_user:fireseed_ci_password@localhost:5432/fireseed_ci
+      SECRET_KEY: ci-test-secret-key
+      DEBUG: "True"
+
     steps:
       - uses: actions/checkout@v4
 
@@ -24,7 +45,7 @@ jobs:
       - name: Run Django system checks
         run: python manage.py check
 
-      - name: Run migrations & test suite
+      - name: Verify migrations & run ACID test suite on PostgreSQL 15
         run: |
           python manage.py makemigrations --check --dry-run
           python manage.py test --verbosity=2
